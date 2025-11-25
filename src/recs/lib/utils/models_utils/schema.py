@@ -8,7 +8,7 @@
 import enum
 import typing
 
-import msgpack
+import msgpack  # pyright: ignore[reportMissingTypeStubs]
 import pydantic
 
 import lib.utils.models_utils.json as json_utils
@@ -45,7 +45,7 @@ class BaseSchema(pydantic.BaseModel):
         :param data: Байтовая строка в формате MessagePack
         :return: Экземпляр модели с данными из MessagePack
         """
-        raw_data = msgpack.loads(data)  # pyright: ignore[reportUnknownVariableType]
+        raw_data = msgpack.loads(data)  # pyright: ignore[reportUnknownVariableType, reportUnknownMemberType]
         return cls.model_validate(raw_data)
 
     def to_bytes(self) -> bytes:
@@ -55,7 +55,7 @@ class BaseSchema(pydantic.BaseModel):
         :return: Байтовая строка в формате MessagePack
         """
         raw_data = self.model_dump()
-        return msgpack.dumps(  # pyright: ignore[reportUnknownVariableType, reportReturnType]
+        return msgpack.dumps(  # pyright: ignore[reportUnknownVariableType, reportReturnType, reportUnknownMemberType]
             raw_data,
             default=resolve_enum_value,
         )
