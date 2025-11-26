@@ -5,7 +5,7 @@ import logging
 import os
 import sys
 
-from lib.main import Settings
+from lib.main.settings import Settings
 
 logger = logging.getLogger(__name__)
 
