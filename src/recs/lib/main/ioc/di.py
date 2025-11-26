@@ -30,6 +30,7 @@ async def initialize_app(settings: Settings) -> None:
     logging_config = logging_utils.create_config(
         log_level=settings.log.level,
         log_format=settings.log.format,
+        loggers=settings.log.loggers,
     )
     logging_utils.initialize_logging(logging_config)
     logger.info("Приложение инициализировано")

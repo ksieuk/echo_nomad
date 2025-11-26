@@ -31,7 +31,7 @@ class LoggerConfig:
     """
 
     propagate: bool
-    level: LogLevel
+    level: LogLevel | None = None
 
 
 def create_config(
@@ -74,7 +74,7 @@ def create_config(
         config["loggers"] = {
             logger_name: {
                 "handlers": ["default"],
-                "level": logger_config.level,
+                "level": logger_config.level or log_level,
                 "propagate": logger_config.propagate,
             }
             for logger_name, logger_config in loggers.items()

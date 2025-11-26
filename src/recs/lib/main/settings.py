@@ -36,6 +36,7 @@ class LoggingSettings(pydantic.BaseModel):
 
     level: logging_utils.LogLevel = "INFO"
     format: str = "%(asctime)s | %(levelname)-8s | %(module)s:%(lineno)d | %(message)s"
+    loggers: dict[str, logging_utils.LoggerConfig] | None = None
 
 
 class Settings(settings_utils.BaseSettings):
