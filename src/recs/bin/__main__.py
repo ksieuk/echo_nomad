@@ -5,6 +5,7 @@ import logging
 import os
 import sys
 
+from lib.main.ioc import create_app_context
 from lib.main.settings import Settings
 
 logger = logging.getLogger(__name__)
@@ -12,9 +13,10 @@ logger = logging.getLogger(__name__)
 
 async def run() -> None:
     """Запуск приложения"""
-
-    settings = Settings()
-    print(settings)  # noqa: T201
+    async with create_app_context() as container:
+        settings = await container.get(Settings)
+        logger.info("Приложение запущено")
+        logger.debug("Настройки: %s", settings)
 
 
 def main() -> None:
