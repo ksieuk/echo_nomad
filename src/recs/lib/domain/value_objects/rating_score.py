@@ -19,5 +19,7 @@ class RatingScore:
 
 
 __all__ = [
+    "MAX_RATING",
+    "MIN_RATING",
     "RatingScore",
 ]

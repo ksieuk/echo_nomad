@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 
-from domain.value_objects import PlaceId, RatingScore, UserId
+from lib.domain.value_objects import PlaceId, RatingScore, UserId
 
 
 @dataclass

@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from domain.value_objects import UserId
+from lib.domain.value_objects import UserId
 
 
 @dataclass
