@@ -9,7 +9,10 @@ import lib.utils.logging as logging_utils
 from lib.main.ioc.providers import (
     DatabaseProvider,
     GatewayProvider,
+    InfrastructureProvider,
+    InteractorProvider,
     QdrantProvider,
+    ServiceProvider,
     SettingsProvider,
 )
 from lib.main.settings import Settings
@@ -28,6 +31,9 @@ def setup_container() -> AsyncContainer:
         DatabaseProvider(),
         QdrantProvider(),
         GatewayProvider(),
+        InfrastructureProvider(),
+        ServiceProvider(),
+        InteractorProvider(),
     )
 
 

@@ -10,6 +10,7 @@ from dishka import (
     provide_all,
 )
 from qdrant_client import AsyncQdrantClient
+from sentence_transformers import SentenceTransformer
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -18,6 +19,15 @@ from sqlalchemy.ext.asyncio import (
 )
 
 from lib.application.gateways.qdrant_place_repository import IQdrantPlaceRepository
+from lib.application.interactors.place_interactor import (
+    CreatePlaceInteractor,
+    DeletePlaceInteractor,
+    GetPlaceInteractor,
+    SearchPlacesInteractor,
+    UpdatePlaceInteractor,
+)
+from lib.application.services.place_service import PlaceService
+from lib.infra.db.uow import SQLAlchemyUnitOfWork
 from lib.infra.repositories.place_repository import SQLAlchemyPlaceRepository
 from lib.infra.repositories.qdrant_place_repository import QdrantPlaceRepository
 from lib.infra.repositories.role_repository import SQLAlchemyRoleRepository
@@ -160,9 +170,55 @@ class GatewayProvider(Provider):
     )
 
 
+class ServiceProvider(Provider):
+    """Провайдер сервисов."""
+
+    scope = Scope.REQUEST
+
+    @provide(scope=Scope.APP)
+    def get_embedding_model(self) -> SentenceTransformer:
+        """
+        Создает модель для генерации эмбеддингов.
+
+        :return: Модель SentenceTransformer
+        """
+        return SentenceTransformer("all-MiniLM-L6-v2")
+
+    services = provide_all(
+        WithParents[PlaceService],
+    )
+
+
+class InteractorProvider(Provider):
+    """Провайдер интеракторов."""
+
+    scope = Scope.REQUEST
+
+    interactors = provide_all(
+        WithParents[CreatePlaceInteractor],
+        WithParents[GetPlaceInteractor],
+        WithParents[UpdatePlaceInteractor],
+        WithParents[DeletePlaceInteractor],
+        WithParents[SearchPlacesInteractor],
+    )
+
+
+class InfrastructureProvider(Provider):
+    """Провайдер инфраструктуры/адаптеров."""
+
+    scope = Scope.REQUEST
+
+    uow = provide_all(
+        WithParents[SQLAlchemyUnitOfWork],
+    )
+
+
 __all__ = [
     "DatabaseProvider",
     "GatewayProvider",
+    "InfrastructureProvider",
+    "InteractorProvider",
     "QdrantProvider",
+    "ServiceProvider",
     "SettingsProvider",
 ]
