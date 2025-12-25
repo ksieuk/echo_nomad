@@ -7,6 +7,7 @@ authors = [{name = "Aleksandr Sukharev"}]
 dependencies = [
   "alembic (>=1.17.2,<2.0.0)",
   "dishka (>=1.7.2,<2.0.0)",
+  "fastapi (>=0.115.0,<1.0.0)",
   "msgpack (>=1.1.2,<2.0.0)",
   "orjson (>=3.11.4,<4.0.0)",
   "psycopg (>=3.3.2,<4.0.0)",
@@ -16,6 +17,7 @@ dependencies = [
   "qdrant-client (>=1.16.2,<2.0.0)",
   "sentence-transformers (>=5.2.0,<6.0.0)",
   "sqlalchemy (>=2.0.45,<3.0.0)",
+  "uvicorn[standard] (>=0.32.0,<1.0.0)",
 ]
 description = ""
 name = "recs"
