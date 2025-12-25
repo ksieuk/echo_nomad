@@ -1,5 +1,6 @@
 # IDE
 .vscode/
+.cursor/
 .idea/
 *.swp
 *.swo
@@ -67,3 +68,5 @@ dmypy.json
 # OS
 Thumbs.db
 .DS_Store
+
+typings/msgpack

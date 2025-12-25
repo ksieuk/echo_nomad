@@ -5,10 +5,11 @@ requires = ["poetry-core>=2.0.0,<3.0.0"]
 [project]
 authors = [{name = "Aleksandr Sukharev"}]
 dependencies = [
+  "dishka (>=1.7.2,<2.0.0)",
   "msgpack (>=1.1.2,<2.0.0)",
   "orjson (>=3.11.4,<4.0.0)",
   "pydantic (>=2.12.4,<3.0.0)",
-  "pydantic-settings (>=2.12.0,<3.0.0)",
+  "pydantic-settings[yaml] (>=2.12.0,<3.0.0)",
 ]
 description = ""
 name = "recs"

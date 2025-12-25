@@ -99,3 +99,8 @@ class BaseSchema(pydantic.BaseModel):
         """
         raw_data = self.model_dump()
         return json_utils.dumps_str(raw_data)
+
+
+__all__ = [
+    "BaseSchema",
+]

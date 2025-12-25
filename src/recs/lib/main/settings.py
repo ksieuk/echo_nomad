@@ -5,7 +5,8 @@ import warnings
 
 import pydantic
 
-import lib.utils.models_utils.settings as settings_utils
+import lib.utils.logging as logging_utils
+import lib.utils.settings as settings_utils
 
 logger_ = logging.getLogger(__name__)
 
@@ -30,10 +31,16 @@ class AppSettings(pydantic.BaseModel):
         return self.debug
 
 
+class LoggingSettings(pydantic.BaseModel):
+    """Настройки логирования"""
+
+    level: logging_utils.LogLevel = "INFO"
+    format: str = "%(asctime)s | %(levelname)-8s | %(module)s:%(lineno)d | %(message)s"
+    loggers: dict[str, logging_utils.LoggerConfig] | None = None
+
+
 class Settings(settings_utils.BaseSettings):
     """Настройки проекта"""
 
-    use_config_yml: bool = True
-
     app: AppSettings = pydantic.Field(default_factory=AppSettings)
-
+    log: LoggingSettings = pydantic.Field(default_factory=LoggingSettings)
