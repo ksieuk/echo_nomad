@@ -9,6 +9,7 @@ from dishka import (
     provide,  # pyright: ignore[reportUnknownVariableType]
     provide_all,
 )
+from qdrant_client import AsyncQdrantClient
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -16,11 +17,13 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
+from lib.application.gateways.qdrant_place_repository import IQdrantPlaceRepository
 from lib.infra.repositories.place_repository import SQLAlchemyPlaceRepository
+from lib.infra.repositories.qdrant_place_repository import QdrantPlaceRepository
 from lib.infra.repositories.role_repository import SQLAlchemyRoleRepository
 from lib.infra.repositories.ugc_repository import SQLAlchemyUGCRepository
 from lib.infra.repositories.user_repository import SQLAlchemyUserRepository
-from lib.main.settings import DatabaseSettings, Settings
+from lib.main.settings import DatabaseSettings, QdrantSettings, Settings
 
 
 class SettingsProvider(Provider):
@@ -44,6 +47,16 @@ class SettingsProvider(Provider):
         :return: Настройки базы данных
         """
         return settings.db
+
+    @provide(scope=Scope.APP)
+    async def get_qdrant_settings(self, settings: Settings) -> QdrantSettings:
+        """
+        Получает настройки Qdrant из общих настроек.
+
+        :param settings: Настройки приложения
+        :return: Настройки Qdrant
+        """
+        return settings.qdrant
 
 
 class DatabaseProvider(Provider):
@@ -99,6 +112,41 @@ class DatabaseProvider(Provider):
             yield session
 
 
+class QdrantProvider(Provider):
+    """Провайдер Qdrant."""
+
+    scope = Scope.REQUEST
+
+    @provide(scope=Scope.APP)
+    def get_qdrant_client(self, settings: QdrantSettings) -> AsyncQdrantClient:
+        """
+        Создает асинхронный клиент Qdrant.
+
+        :param settings: Настройки Qdrant
+        :return: Асинхронный клиент Qdrant
+        """
+        if settings.api_key:
+            return AsyncQdrantClient(url=settings.url, api_key=settings.api_key)
+        return AsyncQdrantClient(url=settings.url)
+
+    @provide(scope=Scope.REQUEST)
+    def get_qdrant_place_repository(
+        self,
+        client: AsyncQdrantClient,
+        settings: QdrantSettings,
+        postgres_place_repo: SQLAlchemyPlaceRepository,
+    ) -> IQdrantPlaceRepository:
+        """
+        Создает репозиторий мест в Qdrant.
+
+        :param client: Клиент Qdrant
+        :param settings: Настройки Qdrant
+        :param postgres_place_repo: Репозиторий PostgreSQL для получения полных данных
+        :return: Репозиторий мест в Qdrant
+        """
+        return QdrantPlaceRepository(client, settings, postgres_place_repo)
+
+
 class GatewayProvider(Provider):
     """Провайдер репозиториев."""
 
@@ -115,5 +163,6 @@ class GatewayProvider(Provider):
 __all__ = [
     "DatabaseProvider",
     "GatewayProvider",
+    "QdrantProvider",
     "SettingsProvider",
 ]

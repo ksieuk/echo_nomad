@@ -81,9 +81,19 @@ class DatabaseSettings(pydantic.BaseModel):
         return f"{self.driver}://{self.user}:***@{self.host}:{self.port}"
 
 
+class QdrantSettings(pydantic.BaseModel):
+    """Настройки для подключения к Qdrant."""
+
+    url: str = "http://localhost:6333"
+    api_key: str | None = None
+    collection_name: str = "places"
+    vector_size: int = 384  # Размерность для модели all-MiniLM-L6-v2
+
+
 class Settings(pydantic.BaseModel):
     """Настройки проекта"""
 
     app: AppSettings = pydantic.Field(default_factory=AppSettings)
     log: LoggingSettings = pydantic.Field(default_factory=LoggingSettings)
     db: DatabaseSettings = pydantic.Field(default_factory=DatabaseSettings)
+    qdrant: QdrantSettings = pydantic.Field(default_factory=QdrantSettings)
