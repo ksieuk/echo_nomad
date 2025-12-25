@@ -1,12 +1,26 @@
 """Провайдеры для контейнера зависимостей."""
 
+from collections.abc import AsyncIterable, AsyncIterator
+
 from dishka import (
     Provider,
     Scope,
+    WithParents,
     provide,  # pyright: ignore[reportUnknownVariableType]
+    provide_all,
+)
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
 )
 
-from lib.main.settings import Settings
+from lib.infra.repositories.place_repository import SQLAlchemyPlaceRepository
+from lib.infra.repositories.role_repository import SQLAlchemyRoleRepository
+from lib.infra.repositories.ugc_repository import SQLAlchemyUGCRepository
+from lib.infra.repositories.user_repository import SQLAlchemyUserRepository
+from lib.main.settings import DatabaseSettings, Settings
 
 
 class SettingsProvider(Provider):
@@ -21,7 +35,85 @@ class SettingsProvider(Provider):
         """
         return Settings()
 
+    @provide(scope=Scope.APP)
+    async def get_database_settings(self, settings: Settings) -> DatabaseSettings:
+        """
+        Получает настройки базы данных из общих настроек.
+
+        :param settings: Настройки приложения
+        :return: Настройки базы данных
+        """
+        return settings.db
+
+
+class DatabaseProvider(Provider):
+    """Провайдер БД."""
+
+    scope = Scope.REQUEST
+
+    @provide(scope=Scope.APP)
+    async def engine(self, config: DatabaseSettings) -> AsyncIterator[AsyncEngine]:
+        """
+        Создание движка.
+
+        :param config: Настройки базы данных
+        :yield: Асинхронный движок SQLAlchemy
+        """
+        engine = create_async_engine(config.dsn)
+        yield engine
+        await engine.dispose()
+
+    @provide(scope=Scope.APP)
+    def get_sessionmaker(
+        self,
+        engine: AsyncEngine,
+        config: DatabaseSettings,
+    ) -> async_sessionmaker[AsyncSession]:
+        """
+        Создание sessionmaker.
+
+        :param engine: Асинхронный движок SQLAlchemy
+        :param config: Настройки базы данных
+        :return: Фабрика сессий
+        """
+        return async_sessionmaker(
+            engine,
+            expire_on_commit=config.expire_on_commit,
+            class_=AsyncSession,
+            autoflush=config.auto_flush,
+            autocommit=config.auto_commit,
+        )
+
+    @provide
+    async def get_session(
+        self,
+        factory: async_sessionmaker[AsyncSession],
+    ) -> AsyncIterable[AsyncSession]:
+        """
+        Создание сессии.
+
+        :param factory: Фабрика сессий
+        :yield: Асинхронная сессия SQLAlchemy
+        """
+        async with factory() as session:
+            yield session
+
+
+class GatewayProvider(Provider):
+    """Провайдер репозиториев."""
+
+    scope = Scope.REQUEST
+
+    repositories = provide_all(
+        WithParents[SQLAlchemyRoleRepository],
+        WithParents[SQLAlchemyUserRepository],
+        WithParents[SQLAlchemyPlaceRepository],
+        WithParents[SQLAlchemyUGCRepository],
+    )
+
 
 __all__ = [
+    "DatabaseProvider",
+    "GatewayProvider",
     "SettingsProvider",
 ]

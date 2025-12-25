@@ -6,7 +6,7 @@ import logging
 from dishka import AsyncContainer, make_async_container
 
 import lib.utils.logging as logging_utils
-from lib.main.ioc.providers import SettingsProvider
+from lib.main.ioc.providers import DatabaseProvider, GatewayProvider, SettingsProvider
 from lib.main.settings import Settings
 
 logger = logging.getLogger(__name__)
@@ -18,7 +18,7 @@ def setup_container() -> AsyncContainer:
 
     :return: Настроенный контейнер зависимостей
     """
-    return make_async_container(SettingsProvider())
+    return make_async_container(SettingsProvider(), DatabaseProvider(), GatewayProvider())
 
 
 async def initialize_app(settings: Settings) -> None:
