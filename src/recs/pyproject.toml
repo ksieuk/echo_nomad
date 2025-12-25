@@ -5,11 +5,17 @@ requires = ["poetry-core>=2.0.0,<3.0.0"]
 [project]
 authors = [{name = "Aleksandr Sukharev"}]
 dependencies = [
+  "alembic (>=1.17.2,<2.0.0)",
   "dishka (>=1.7.2,<2.0.0)",
   "msgpack (>=1.1.2,<2.0.0)",
   "orjson (>=3.11.4,<4.0.0)",
+  "psycopg (>=3.3.2,<4.0.0)",
   "pydantic (>=2.12.4,<3.0.0)",
   "pydantic-settings[yaml] (>=2.12.0,<3.0.0)",
+  "python-dotenv (>=1.2.1,<2.0.0)",
+  "qdrant-client (>=1.16.2,<2.0.0)",
+  "sentence-transformers (>=5.2.0,<6.0.0)",
+  "sqlalchemy (>=2.0.45,<3.0.0)",
 ]
 description = ""
 name = "recs"
@@ -45,7 +51,7 @@ exclude = [".git", ".pytest_cache", ".venv", "tests*/*", "tests/", "venv"]
 known_first_party = ["bin", "lib", "tests"]
 
 [tool.deptry.per_rule_ignores]
-DEP002 = ["asyncpg", "openpyxl", "orjson", "python-multipart"]
+DEP002 = ["asyncpg", "openpyxl", "orjson", "psycopg", "python-multipart"]
 
 [tool.poetry]
 package-mode = false
