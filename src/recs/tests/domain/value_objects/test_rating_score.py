@@ -9,7 +9,7 @@ from lib.domain.value_objects import MAX_RATING, MIN_RATING, RatingScore
 
 @pytest.mark.parametrize(
     "value",
-    [0.0, 2.5, 3.5, 5.0, MIN_RATING, MAX_RATING],
+    [1.0, 2.5, 3.5, 5.0, MIN_RATING, MAX_RATING],
 )
 def test_rating_score_creation_with_valid_value(value: float) -> None:
     """Тест создания RatingScore с валидными значениями."""
@@ -17,10 +17,10 @@ def test_rating_score_creation_with_valid_value(value: float) -> None:
     assert score.value == value
 
 
-@pytest.mark.parametrize("invalid_value", [-0.1, 5.1, -1.0, 10.0])
+@pytest.mark.parametrize("invalid_value", [0.9, 5.1, -1.0, 10.0, 0.0])
 def test_rating_score_raises_error_for_invalid_value(invalid_value: float) -> None:
     """Тест, что RatingScore выбрасывает ошибку при невалидном значении."""
-    with pytest.raises(ValueError, match="RatingScore must be between 0 and 5"):
+    with pytest.raises(ValueError, match="RatingScore must be between"):
         RatingScore(value=invalid_value)
 
 
@@ -31,7 +31,7 @@ def test_rating_score_is_frozen():
         score.value = 4.0  # pyright: ignore[reportAttributeAccessIssue]
 
 
-@pytest.mark.parametrize("value", [0.0, 2.5, 3.5, 5.0])
+@pytest.mark.parametrize("value", [1.0, 2.5, 3.5, 5.0])
 def test_rating_score_equality(value: float) -> None:
     """Тест сравнения двух RatingScore с одинаковыми значениями."""
     score1 = RatingScore(value=value)
@@ -41,7 +41,7 @@ def test_rating_score_equality(value: float) -> None:
 
 @pytest.mark.parametrize(
     ("value1", "value2"),
-    [(0.0, 5.0), (2.5, 3.5), (1.0, 4.0), (3.0, 4.5)],
+    [(1.0, 5.0), (2.5, 3.5), (1.0, 4.0), (3.0, 4.5)],
 )
 def test_rating_score_inequality(value1: float, value2: float) -> None:
     """Тест сравнения двух RatingScore с разными значениями."""

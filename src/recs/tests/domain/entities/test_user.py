@@ -1,53 +1,141 @@
 """Тесты для сущности пользователя."""
 
+from datetime import datetime, timedelta, timezone
+from uuid import uuid4
+
 from lib.domain.entities.user import User
-from lib.domain.value_objects import UserId
+from lib.domain.value_objects import Email, UserId, Username
+
+UTC_PLUS_3 = timezone(timedelta(hours=3))
 
 
-def test_user_creation_with_valid_data():
+def test_user_creation_with_valid_data() -> None:
     """Тест создания User с валидными данными."""
-    user_id = UserId(value=1)
-    user = User(id=user_id, name="John Doe")
+    user_id = UserId(value=uuid4())
+    email = Email(value="test@example.com")
+    username = Username(value="testuser")
+    created_at = datetime.now(UTC_PLUS_3)
+    updated_at = datetime.now(UTC_PLUS_3)
+
+    user = User(
+        id=user_id,
+        email=email,
+        username=username,
+        password_hash="hash",
+        is_active=True,
+        is_verified=False,
+        profile={},
+        preferences={},
+        meta={},
+        last_login_at=None,
+        created_at=created_at,
+        updated_at=updated_at,
+    )
     assert user.id == user_id
-    assert user.name == "John Doe"
+    assert user.email == email
+    assert user.username == username
 
 
-def test_user_equality():
+def test_user_creation_with_none_email_and_username() -> None:
+    """Тест создания User с None email и username."""
+    user_id = UserId(value=uuid4())
+    created_at = datetime.now(UTC_PLUS_3)
+    updated_at = datetime.now(UTC_PLUS_3)
+
+    user = User(
+        id=user_id,
+        email=None,
+        username=None,
+        password_hash=None,
+        is_active=True,
+        is_verified=False,
+        profile={},
+        preferences={},
+        meta={},
+        last_login_at=None,
+        created_at=created_at,
+        updated_at=updated_at,
+    )
+    assert user.email is None
+    assert user.username is None
+
+
+def test_user_equality() -> None:
     """Тест сравнения двух User с одинаковыми данными."""
-    user_id1 = UserId(value=1)
-    user_id2 = UserId(value=1)
-    user1 = User(id=user_id1, name="John Doe")
-    user2 = User(id=user_id2, name="John Doe")
+    uuid_value = uuid4()
+    user_id1 = UserId(value=uuid_value)
+    user_id2 = UserId(value=uuid_value)
+    email = Email(value="test@example.com")
+    username = Username(value="testuser")
+    created_at = datetime.now(UTC_PLUS_3)
+    updated_at = datetime.now(UTC_PLUS_3)
+
+    user1 = User(
+        id=user_id1,
+        email=email,
+        username=username,
+        password_hash="hash",
+        is_active=True,
+        is_verified=False,
+        profile={},
+        preferences={},
+        meta={},
+        last_login_at=None,
+        created_at=created_at,
+        updated_at=updated_at,
+    )
+    user2 = User(
+        id=user_id2,
+        email=email,
+        username=username,
+        password_hash="hash",
+        is_active=True,
+        is_verified=False,
+        profile={},
+        preferences={},
+        meta={},
+        last_login_at=None,
+        created_at=created_at,
+        updated_at=updated_at,
+    )
     assert user1 == user2
 
 
-def test_user_inequality_different_ids():
+def test_user_inequality_different_ids() -> None:
     """Тест сравнения двух User с разными ID."""
-    user_id1 = UserId(value=1)
-    user_id2 = UserId(value=2)
-    user1 = User(id=user_id1, name="John Doe")
-    user2 = User(id=user_id2, name="John Doe")
+    user_id1 = UserId(value=uuid4())
+    user_id2 = UserId(value=uuid4())
+    email = Email(value="test@example.com")
+    username = Username(value="testuser")
+    created_at = datetime.now(UTC_PLUS_3)
+    updated_at = datetime.now(UTC_PLUS_3)
+
+    user1 = User(
+        id=user_id1,
+        email=email,
+        username=username,
+        password_hash="hash",
+        is_active=True,
+        is_verified=False,
+        profile={},
+        preferences={},
+        meta={},
+        last_login_at=None,
+        created_at=created_at,
+        updated_at=updated_at,
+    )
+    user2 = User(
+        id=user_id2,
+        email=email,
+        username=username,
+        password_hash="hash",
+        is_active=True,
+        is_verified=False,
+        profile={},
+        preferences={},
+        meta={},
+        last_login_at=None,
+        created_at=created_at,
+        updated_at=updated_at,
+    )
     assert user1 != user2
-
-
-def test_user_inequality_different_names():
-    """Тест сравнения двух User с разными именами."""
-    user_id = UserId(value=1)
-    user1 = User(id=user_id, name="John Doe")
-    user2 = User(id=user_id, name="Jane Doe")
-    assert user1 != user2
-
-
-def test_user_with_empty_name():
-    """Тест создания User с пустым именем."""
-    user_id = UserId(value=1)
-    user = User(id=user_id, name="")
-    assert user.name == ""
-
-
-def test_user_name_modification():
-    """Тест изменения имени пользователя."""
-    user_id = UserId(value=1)
-    user = User(id=user_id, name="John Doe")
-    user.name = "Jane Doe"
-    assert user.name == "Jane Doe"

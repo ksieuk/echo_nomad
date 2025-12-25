@@ -1,13 +1,14 @@
 """Модуль значимого объекта идентификатора пользователя."""
 
 from dataclasses import dataclass
+from uuid import UUID
 
 
 @dataclass(frozen=True)
 class UserId:
     """Уникальный идентификатор пользователя."""
 
-    value: int
+    value: UUID
 
 
 __all__ = [
