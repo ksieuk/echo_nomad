@@ -1,6 +1,7 @@
 """Тесты для сущности рейтинга пользователя."""
 
 from datetime import datetime, timedelta, timezone
+from uuid import uuid4
 
 from lib.domain.entities.user_rating import UserRating
 from lib.domain.value_objects import PlaceId, RatingScore, UserId
@@ -8,10 +9,10 @@ from lib.domain.value_objects import PlaceId, RatingScore, UserId
 UTC_PLUS_3 = timezone(timedelta(hours=3))
 
 
-def test_user_rating_creation_with_valid_data():
+def test_user_rating_creation_with_valid_data() -> None:
     """Тест создания UserRating с валидными данными."""
-    user_id = UserId(value=1)
-    place_id = PlaceId(value=10)
+    user_id = UserId(value=uuid4())
+    place_id = PlaceId(value=uuid4())
     score = RatingScore(value=4.5)
     created_at = datetime(2024, 1, 1, 12, 0, 0, tzinfo=UTC_PLUS_3)
 
@@ -29,10 +30,12 @@ def test_user_rating_creation_with_valid_data():
     assert rating.comment is None
 
 
-def test_user_rating_creation_with_comment():
+def test_user_rating_creation_with_comment() -> None:
     """Тест создания UserRating с комментарием."""
-    user_id = UserId(value=1)
-    place_id = PlaceId(value=10)
+    from uuid import uuid4
+
+    user_id = UserId(value=uuid4())
+    place_id = PlaceId(value=uuid4())
     score = RatingScore(value=4.5)
     created_at = datetime(2024, 1, 1, 12, 0, 0, tzinfo=UTC_PLUS_3)
     comment = "Отличное место!"
@@ -48,10 +51,12 @@ def test_user_rating_creation_with_comment():
     assert rating.comment == comment
 
 
-def test_user_rating_equality():
+def test_user_rating_equality() -> None:
     """Тест сравнения двух UserRating с одинаковыми данными."""
-    user_id = UserId(value=1)
-    place_id = PlaceId(value=10)
+    from uuid import uuid4
+
+    user_id = UserId(value=uuid4())
+    place_id = PlaceId(value=uuid4())
     score = RatingScore(value=4.5)
     created_at = datetime(2024, 1, 1, 12, 0, 0, tzinfo=UTC_PLUS_3)
 
@@ -72,10 +77,12 @@ def test_user_rating_equality():
     assert rating1 == rating2
 
 
-def test_user_rating_inequality_different_scores():
+def test_user_rating_inequality_different_scores() -> None:
     """Тест сравнения двух UserRating с разными оценками."""
-    user_id = UserId(value=1)
-    place_id = PlaceId(value=10)
+    from uuid import uuid4
+
+    user_id = UserId(value=uuid4())
+    place_id = PlaceId(value=uuid4())
     score1 = RatingScore(value=4.5)
     score2 = RatingScore(value=3.0)
     created_at = datetime(2024, 1, 1, 12, 0, 0, tzinfo=UTC_PLUS_3)
@@ -97,11 +104,13 @@ def test_user_rating_inequality_different_scores():
     assert rating1 != rating2
 
 
-def test_user_rating_inequality_different_users():
+def test_user_rating_inequality_different_users() -> None:
     """Тест сравнения двух UserRating от разных пользователей."""
-    user_id1 = UserId(value=1)
-    user_id2 = UserId(value=2)
-    place_id = PlaceId(value=10)
+    from uuid import uuid4
+
+    user_id1 = UserId(value=uuid4())
+    user_id2 = UserId(value=uuid4())
+    place_id = PlaceId(value=uuid4())
     score = RatingScore(value=4.5)
     created_at = datetime(2024, 1, 1, 12, 0, 0, tzinfo=UTC_PLUS_3)
 
@@ -122,11 +131,13 @@ def test_user_rating_inequality_different_users():
     assert rating1 != rating2
 
 
-def test_user_rating_inequality_different_places():
+def test_user_rating_inequality_different_places() -> None:
     """Тест сравнения двух UserRating для разных мест."""
-    user_id = UserId(value=1)
-    place_id1 = PlaceId(value=10)
-    place_id2 = PlaceId(value=20)
+    from uuid import uuid4
+
+    user_id = UserId(value=uuid4())
+    place_id1 = PlaceId(value=uuid4())
+    place_id2 = PlaceId(value=uuid4())
     score = RatingScore(value=4.5)
     created_at = datetime(2024, 1, 1, 12, 0, 0, tzinfo=UTC_PLUS_3)
 
@@ -147,10 +158,12 @@ def test_user_rating_inequality_different_places():
     assert rating1 != rating2
 
 
-def test_user_rating_with_empty_comment():
+def test_user_rating_with_empty_comment() -> None:
     """Тест создания UserRating с пустым комментарием."""
-    user_id = UserId(value=1)
-    place_id = PlaceId(value=10)
+    from uuid import uuid4
+
+    user_id = UserId(value=uuid4())
+    place_id = PlaceId(value=uuid4())
     score = RatingScore(value=4.5)
     created_at = datetime(2024, 1, 1, 12, 0, 0, tzinfo=UTC_PLUS_3)
 
@@ -165,10 +178,12 @@ def test_user_rating_with_empty_comment():
     assert rating.comment == ""
 
 
-def test_user_rating_comment_modification():
+def test_user_rating_comment_modification() -> None:
     """Тест изменения комментария в UserRating."""
-    user_id = UserId(value=1)
-    place_id = PlaceId(value=10)
+    from uuid import uuid4
+
+    user_id = UserId(value=uuid4())
+    place_id = PlaceId(value=uuid4())
     score = RatingScore(value=4.5)
     created_at = datetime(2024, 1, 1, 12, 0, 0, tzinfo=UTC_PLUS_3)
 

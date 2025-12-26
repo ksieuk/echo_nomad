@@ -1,13 +1,14 @@
 """Модуль значимого объекта идентификатора места."""
 
 from dataclasses import dataclass
+from uuid import UUID
 
 
 @dataclass(frozen=True)
 class PlaceId:
     """Уникальный идентификатор места."""
 
-    value: int
+    value: UUID
 
 
 __all__ = [
